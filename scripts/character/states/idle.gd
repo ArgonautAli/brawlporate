@@ -8,6 +8,9 @@ func enter() -> void:
 func physics_process(_delta: float) -> void:
 	player.update_facing()
 	player.stop_horizontally()
+	if player.wants_attack():
+		transition_to(&"Attack")
+		return
 	if player.wants_jump() and player.is_on_floor():
 		transition_to(&"Jump")
 

@@ -8,6 +8,8 @@ func enter() -> void:
 func physics_process(_delta: float) -> void:
 	player.update_facing()
 	player.apply_air_movement()
+	if player.wants_attack():
+		transition_to(&"Attack")
 
 
 func physics_process_after_move() -> void:

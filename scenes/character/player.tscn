@@ -4,7 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://c15ysq00nfmj" path="res://assets/character/idle.png" id="2_g3g07"]
 [ext_resource type="Texture2D" uid="uid://d2yx6jgwvyvcw" path="res://assets/character/jump.png" id="3_o56ra"]
 [ext_resource type="Texture2D" uid="uid://bgovfjgqbcfly" path="res://assets/character/arms/right/r_hand1.png" id="3_uhq55"]
+[ext_resource type="Texture2D" uid="uid://br4j3e34l20w" path="res://assets/character/attack_torso_1.png" id="3_vreni"]
 [ext_resource type="Texture2D" uid="uid://xcbytytdb21f" path="res://assets/character/arms/left/l_hand1.png" id="4_4m4m6"]
+[ext_resource type="Texture2D" uid="uid://1ibslioobmrq" path="res://assets/character/attack_arms_1.png" id="4_atk_arms"]
 [ext_resource type="Script" uid="uid://ba5dihpplbm" path="res://scripts/state/state_machine.gd" id="5_52sr1"]
 [ext_resource type="Texture2D" uid="uid://bxlejb88xiuj1" path="res://assets/character/running.png" id="5_iinkm"]
 [ext_resource type="Resource" uid="uid://dv07t4wo3yipg" path="res://resources/character/default_player_stats.tres" id="6_stats"]
@@ -12,6 +14,25 @@
 [ext_resource type="Script" uid="uid://brp7ucl44tvk" path="res://scripts/character/states/move.gd" id="8_move"]
 [ext_resource type="Script" uid="uid://bibw15rha3v4l" path="res://scripts/character/states/jump.gd" id="9_jump"]
 [ext_resource type="Script" uid="uid://c7agpa2dsaqnb" path="res://scripts/character/states/fall.gd" id="10_fall"]
+[ext_resource type="Script" uid="uid://ctcr50mpbwmke" path="res://scripts/character/states/attack.gd" id="11_attack"]
+[ext_resource type="Resource" path="res://resources/character/attacks/attack_1.tres" id="12_atk1"]
+[ext_resource type="Script" uid="uid://2burfnr4tcno" path="res://scripts/character/attack_clip.gd" id="16_jb4us"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pygui"]
+atlas = ExtResource("3_vreni")
+region = Rect2(0, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okkwj"]
+atlas = ExtResource("3_vreni")
+region = Rect2(128, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p86hl"]
+atlas = ExtResource("3_vreni")
+region = Rect2(256, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71sfj"]
+atlas = ExtResource("3_vreni")
+region = Rect2(384, 0, 128, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xub24"]
 atlas = ExtResource("2_g3g07")
@@ -65,6 +86,23 @@ region = Rect2(640, 0, 128, 80)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_pygui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okkwj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p86hl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71sfj")
+}],
+"loop": 0,
+"name": &"attack_torso_1",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_xub24")
 }, {
 "duration": 1.0,
@@ -115,8 +153,48 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n2ccq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_atk_a0"]
+atlas = ExtResource("4_atk_arms")
+region = Rect2(0, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atk_a1"]
+atlas = ExtResource("4_atk_arms")
+region = Rect2(128, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atk_a2"]
+atlas = ExtResource("4_atk_arms")
+region = Rect2(256, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atk_a3"]
+atlas = ExtResource("4_atk_arms")
+region = Rect2(384, 0, 128, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_attack_arms"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atk_a0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atk_a1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atk_a2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atk_a3")
+}],
+"loop": 0,
+"name": &"attack_arms_1",
+"speed": 20.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3owqy"]
 radius = 4.0
+height = 17.942602
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n2ccq"]
+radius = 6.0
 height = 36.0
 
 [node name="player" type="CharacterBody2D" unique_id=285709931]
@@ -127,7 +205,29 @@ stats = ExtResource("6_stats")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals" unique_id=2009852571]
 sprite_frames = SubResource("SpriteFrames_nm66b")
-animation = &"running"
+animation = &"attack_torso_1"
+autoplay = "idle"
+frame = 2
+
+[node name="AttackArms" type="AnimatedSprite2D" parent="Visuals" unique_id=2064873579]
+visible = false
+z_index = 1
+position = Vector2(0, 1)
+sprite_frames = SubResource("SpriteFrames_attack_arms")
+animation = &"attack_arms_1"
+frame = 2
+
+[node name="Hitbox" type="Area2D" parent="Visuals/AttackArms" unique_id=283914088]
+visibility_layer = 2
+position = Vector2(18, -2)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/AttackArms/Hitbox" unique_id=1276298530]
+rotation = -1.5631113
+shape = SubResource("CapsuleShape2D_3owqy")
+debug_color = Color(0.9754787, 0, 0.42261776, 0.41960785)
 
 [node name="Arms" type="Node2D" parent="Visuals" unique_id=398406611]
 visible = false
@@ -163,3 +263,7 @@ script = ExtResource("9_jump")
 
 [node name="Fall" type="Node" parent="StateMachine" unique_id=545294641]
 script = ExtResource("10_fall")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=42296791]
+script = ExtResource("11_attack")
+clips = Array[ExtResource("16_jb4us")]([ExtResource("12_atk1")])

@@ -10,6 +10,8 @@ var facing: Facing = Facing.RIGHT
 
 @onready var visuals: Node2D = $Visuals
 @onready var animated_sprite: AnimatedSprite2D = $Visuals/AnimatedSprite2D
+@onready var attack_arms: AnimatedSprite2D = $Visuals/AttackArms
+@onready var attack_hitbox: Area2D = $Visuals/AttackArms/Hitbox
 @onready var state_machine: StateMachine = $StateMachine
 
 
@@ -32,12 +34,61 @@ func wants_jump() -> bool:
 	return Input.is_action_just_pressed("jump")
 
 
+func wants_attack() -> bool:
+	return Input.is_action_just_pressed("attack")
+
+
 func is_moving() -> bool:
 	return not is_zero_approx(move_axis)
 
 
 func ground_state_name() -> StringName:
 	return &"Move" if is_moving() else &"Idle"
+
+
+func post_attack_state_name() -> StringName:
+	if not is_on_floor():
+		return &"Fall"
+	return ground_state_name()
+
+
+func begin_attack(clip: AttackClip) -> void:
+	snap_attack_aim()
+	attack_arms.visible = true
+	attack_arms.z_index = 1
+	animated_sprite.play(clip.torso_animation)
+	attack_arms.play(clip.arms_animation)
+	set_attack_hitbox_active(true)
+
+
+func end_attack_visuals() -> void:
+	set_attack_hitbox_active(false)
+	attack_arms.visible = false
+	attack_arms.rotation = 0.0
+	attack_arms.stop()
+
+
+func snap_attack_aim() -> void:
+	var mouse := get_global_mouse_position()
+	_face_toward_world_point(mouse)
+	var local_target := visuals.to_local(mouse)
+	var to_target := local_target - attack_arms.position
+	if to_target.length_squared() < 0.0001:
+		attack_arms.rotation = 0.0
+		return
+	attack_arms.rotation = to_target.angle()
+
+
+func set_attack_hitbox_active(active: bool) -> void:
+	if attack_hitbox:
+		attack_hitbox.monitoring = active
+
+
+func _face_toward_world_point(world_point: Vector2) -> void:
+	if world_point.x < global_position.x:
+		_set_facing(Facing.LEFT)
+	elif world_point.x > global_position.x:
+		_set_facing(Facing.RIGHT)
 
 
 func play_animation(anim: StringName) -> void:
