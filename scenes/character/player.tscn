@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bpyaxo3gu4prb"]
 
 [ext_resource type="Script" uid="uid://e637j8l5x1gp" path="res://scripts/character/player_controller.gd" id="1_ndn78"]
-[ext_resource type="Texture2D" uid="uid://c15ysq00nfmj" path="res://assets/character/idle.png" id="2_g3g07"]
 [ext_resource type="Texture2D" uid="uid://d2yx6jgwvyvcw" path="res://assets/character/jump.png" id="3_o56ra"]
 [ext_resource type="Texture2D" uid="uid://bgovfjgqbcfly" path="res://assets/character/arms/right/r_hand1.png" id="3_uhq55"]
 [ext_resource type="Texture2D" uid="uid://br4j3e34l20w" path="res://assets/character/attack_torso_1.png" id="3_vreni"]
@@ -9,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://1ibslioobmrq" path="res://assets/character/attack_arms_1.png" id="4_atk_arms"]
 [ext_resource type="Texture2D" uid="uid://cc0u1kslayyby" path="res://assets/character/attack_torso_2.png" id="4_vhx6d"]
 [ext_resource type="Script" uid="uid://ba5dihpplbm" path="res://scripts/state/state_machine.gd" id="5_52sr1"]
-[ext_resource type="Texture2D" uid="uid://bxlejb88xiuj1" path="res://assets/character/running.png" id="5_iinkm"]
 [ext_resource type="Resource" uid="uid://dv07t4wo3yipg" path="res://resources/character/default_player_stats.tres" id="6_stats"]
 [ext_resource type="Script" uid="uid://6yc0y87feir" path="res://scripts/character/states/idle.gd" id="7_idle"]
 [ext_resource type="Script" uid="uid://brp7ucl44tvk" path="res://scripts/character/states/move.gd" id="8_move"]
@@ -53,52 +51,58 @@ region = Rect2(256, 0, 128, 80)
 atlas = ExtResource("4_vhx6d")
 region = Rect2(384, 0, 128, 80)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ux0ro"]
+load_path = "res://.godot/imported/idle.png-0d5c803e012adad06ba56f8d8f729038.ctex"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_xub24"]
-atlas = ExtResource("2_g3g07")
+atlas = SubResource("CompressedTexture2D_ux0ro")
 region = Rect2(0, 0, 128, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iinkm"]
-atlas = ExtResource("2_g3g07")
+atlas = SubResource("CompressedTexture2D_ux0ro")
 region = Rect2(128, 0, 128, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vreni"]
-atlas = ExtResource("2_g3g07")
+atlas = SubResource("CompressedTexture2D_ux0ro")
 region = Rect2(256, 0, 128, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7r6u0"]
-atlas = ExtResource("2_g3g07")
+atlas = SubResource("CompressedTexture2D_ux0ro")
 region = Rect2(384, 0, 128, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e5n5u"]
-atlas = ExtResource("2_g3g07")
+atlas = SubResource("CompressedTexture2D_ux0ro")
 region = Rect2(512, 0, 128, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wtbh3"]
 atlas = ExtResource("3_o56ra")
 region = Rect2(0, 0, 32, 32)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vhx6d"]
+load_path = "res://.godot/imported/running.png-4a24b2b5d81ef7e2220ce26505ccf12d.ctex"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ba010"]
-atlas = ExtResource("5_iinkm")
+atlas = SubResource("CompressedTexture2D_vhx6d")
 region = Rect2(0, 0, 128, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jb4us"]
-atlas = ExtResource("5_iinkm")
+atlas = SubResource("CompressedTexture2D_vhx6d")
 region = Rect2(128, 0, 128, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ux0ro"]
-atlas = ExtResource("5_iinkm")
+atlas = SubResource("CompressedTexture2D_vhx6d")
 region = Rect2(256, 0, 128, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vhx6d"]
-atlas = ExtResource("5_iinkm")
+atlas = SubResource("CompressedTexture2D_vhx6d")
 region = Rect2(384, 0, 128, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2smwq"]
-atlas = ExtResource("5_iinkm")
+atlas = SubResource("CompressedTexture2D_vhx6d")
 region = Rect2(512, 0, 128, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x06ku"]
-atlas = ExtResource("5_iinkm")
+atlas = SubResource("CompressedTexture2D_vhx6d")
 region = Rect2(640, 0, 128, 80)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nm66b"]
@@ -133,7 +137,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j01l2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack_torso_2",
 "speed": 20.0
 }, {
@@ -253,7 +257,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rwgw8")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack_arms_2",
 "speed": 20.0
 }]
