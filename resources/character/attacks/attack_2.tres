@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AttackClip" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/character/attack_clip.gd" id="1_clip"]
+
+[resource]
+script = ExtResource("1_clip")
+torso_animation = &"attack_torso_2"
+arms_animation = &"attack_arms_2"

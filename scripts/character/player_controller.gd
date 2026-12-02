@@ -7,6 +7,7 @@ enum Facing { LEFT, RIGHT }
 
 var move_axis: float = 0.0
 var facing: Facing = Facing.RIGHT
+var _attack_locked: bool = false
 
 @onready var visuals: Node2D = $Visuals
 @onready var animated_sprite: AnimatedSprite2D = $Visuals/AnimatedSprite2D
@@ -35,7 +36,14 @@ func wants_jump() -> bool:
 
 
 func wants_attack() -> bool:
-	return Input.is_action_just_pressed("attack")
+	var attack_down := Input.is_action_pressed("attack")
+	if not attack_down:
+		_attack_locked = false
+		return false
+	if _attack_locked:
+		return false
+	_attack_locked = true
+	return true
 
 
 func is_moving() -> bool:
